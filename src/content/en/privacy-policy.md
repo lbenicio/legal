@@ -4,7 +4,7 @@ icon: 'Shield'
 summary: 'Your privacy is important. This policy explains how Leonardo Benicio (indie software developer) collects and uses data from his applications and services.'
 ---
 
-**Last Updated:** 2026-11-20
+**Last Updated:** 2026-12-04
 
 ## Introduction
 
@@ -40,6 +40,7 @@ I collect minimal technical information to improve my applications:
 
 ### 2. Information You Provide Directly
 - **Support Requests:** Information you provide when contacting me for support
+- **Contact Form Submissions:** The name, email address, subject, and message you submit through a website contact form, plus whether the message was encrypted and the email delivery status. If you enable PGP encryption, the encrypted form content is stored as ciphertext.
 - **Feedback:** Suggestions, bug reports, or feature requests
 - **Consulting Inquiries:** Information shared when discussing potential projects
 
@@ -70,6 +71,7 @@ Google Analytics may use first-party cookies and process pseudonymous identifier
 
 - **Self-Hosted Infrastructure:** All data is stored on servers I control or on reputable cloud providers with strong privacy commitments
 - **Data Retention:** Diagnostic data is typically retained for 90 days, then automatically deleted
+- **Contact Form Retention:** Contact form submissions are stored in Cloudflare D1 so I can keep a record of requests and their email delivery status. They do not currently expire automatically and remain until I delete them or fulfill a deletion request. The 90-day diagnostic-data period does not apply to contact submissions.
 - **Security Measures:** I implement appropriate technical measures to protect data, though no system is 100% secure
 - **Backups:** Regular backups are performed for disaster recovery
 
@@ -80,7 +82,7 @@ Google Analytics may use first-party cookies and process pseudonymous identifier
 The only exceptions:
 
 1. **Legal Requirements:** If required by law or to protect my rights
-2. **Service Providers:** Infrastructure providers (hosting, email) who process data on my behalf under strict confidentiality agreements
+2. **Service Providers:** Cloudflare provides infrastructure for hosting the contact API, storing contact form submissions in D1, and sending contact emails. Other hosting and email providers may also process data on my behalf.
 3. **Analytics Providers:** Google processes usage data for the websites listed above under its applicable terms and privacy policies. Other service providers may process data as described above.
 4. **App Stores:** Standard analytics provided by Apple App Store or similar platforms (subject to their respective privacy policies)
 

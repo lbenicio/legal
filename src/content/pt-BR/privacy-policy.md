@@ -4,7 +4,7 @@ icon: 'Shield'
 summary: 'Sua privacidade é importante. Esta política explica como Leonardo Benicio (desenvolvedor de software independente) coleta e usa dados de suas aplicações e serviços.'
 ---
 
-**Última atualização:** 20 de novembro de 2026
+**Última atualização:** 4 de dezembro de 2026
 
 ## Introdução
 
@@ -40,6 +40,7 @@ Eu coleto informações técnicas mínimas para melhorar minhas aplicações:
 
 ### 2. Informações que Você Fornece Diretamente
 - **Solicitações de Suporte:** Informações que você fornece ao entrar em contato comigo para suporte
+- **Envios pelo Formulário de Contato:** Nome, endereço de e-mail, assunto e mensagem enviados por um formulário de contato do site, além da indicação de que a mensagem foi criptografada e do status de entrega do e-mail. Se você ativar a criptografia PGP, o conteúdo criptografado do formulário será armazenado como texto cifrado.
 - **Feedback:** Sugestões, relatórios de bugs ou solicitações de recursos
 - **Consultas de Consultoria:** Informações compartilhadas ao discutir projetos potenciais
 
@@ -70,6 +71,7 @@ O Google Analytics pode usar cookies próprios e processar identificadores pseud
 
 - **Infraestrutura Auto-hospedada:** Todos os dados são armazenados em servidores que controlo ou em provedores de nuvem confiáveis com fortes compromissos de privacidade
 - **Retenção de Dados:** Dados de diagnóstico normalmente são retidos por 90 dias, depois excluídos automaticamente
+- **Retenção de Formulários de Contato:** Os envios dos formulários são armazenados no Cloudflare D1 para que eu possa manter um registro das solicitações e do status de entrega do e-mail. Atualmente, eles não expiram automaticamente e permanecem armazenados até que eu os exclua ou atenda a uma solicitação de exclusão. O prazo de 90 dias para dados de diagnóstico não se aplica aos envios de contato.
 - **Medidas de Segurança:** Implemento medidas técnicas apropriadas para proteger os dados, embora nenhum sistema seja 100% seguro
 - **Backups:** Realizo backups regulares para recuperação de desastres
 
@@ -80,7 +82,7 @@ O Google Analytics pode usar cookies próprios e processar identificadores pseud
 As únicas exceções:
 
 1. **Requisitos Legais:** Se exigido por lei ou para proteger meus direitos
-2. **Provedores de Serviços:** Provedores de infraestrutura (hospedagem, e-mail) que processam dados em meu nome sob acordos de confidencialidade rigorosos
+2. **Provedores de Serviços:** A Cloudflare fornece a infraestrutura para hospedar a API de contato, armazenar os envios no D1 e enviar os e-mails de contato. Outros provedores de hospedagem e e-mail também podem processar dados em meu nome.
 3. **Provedores de Análise:** O Google processa dados de uso dos sites listados acima conforme seus termos e políticas de privacidade aplicáveis. Outros provedores de serviços podem processar dados conforme descrito acima.
 4. **Lojas de Aplicativos:** Análises padrão fornecidas pela Apple App Store ou plataformas semelhantes (sujeitas às respectivas políticas de privacidade)
 
