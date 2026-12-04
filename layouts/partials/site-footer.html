@@ -1,0 +1,17 @@
+{{ $homePath := strings.TrimSuffix "/" .Site.Home.RelPermalink }}
+<footer class="site-footer">
+  <div class="container footer-content">
+    <div>
+      <p class="copyright">© {{ now.Year }} Leonardo Benicio. All rights reserved.</p>
+      <nav class="footer-links" aria-label="Legal and contact links">
+        <a href="{{ printf "%s/docs/privacy-policy" $homePath }}">{{ i18n "privacy" }}</a>
+        <a href="{{ printf "%s/docs/terms-of-service" $homePath }}">{{ i18n "terms" }}</a>
+        <a href="https://lbenicio.dev/contact/">Contact</a>
+      </nav>
+    </div>
+    <nav class="social-links" aria-label="Social links">
+      <a href="https://github.com/lbenicio" rel="me">GitHub</a>
+      <a href="https://x.com/lbenicio_" rel="me">X</a>
+    </nav>
+  </div>
+</footer>

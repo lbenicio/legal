@@ -1,0 +1,20 @@
+{{ $measurementID := .Site.Config.Services.GoogleAnalytics.ID }}
+{{ $adsTagID := .Site.Params.googleAdsTagId }}
+{{ if and (eq hugo.Environment "production") $measurementID (not .Site.Config.Privacy.GoogleAnalytics.Disable) }}
+  {{ $respectDNT := .Site.Config.Privacy.GoogleAnalytics.RespectDoNotTrack }}
+  <script>
+    (() => {
+      const dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      if ({{ $respectDNT }} && (dnt === "1" || dnt === "yes")) return;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", {{ $measurementID | jsonify | safeJS }});
+      {{ with $adsTagID }}window.gtag("config", {{ . | jsonify | safeJS }});{{ end }}
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent({{ $measurementID | jsonify | safeJS }});
+      document.head.appendChild(script);
+    })();
+  </script>
+{{ end }}

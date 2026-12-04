@@ -1,0 +1,15 @@
+{{ $pages := where site.RegularPages "Section" "docs" }}
+<ul class="document-grid">
+  {{ range sort $pages "LinkTitle" }}
+    {{ $href := strings.TrimSuffix "/" .RelPermalink }}
+    <li>
+      <a class="document-card" href="{{ $href }}">
+        <span class="card-title">
+          {{ partial "document-icon.html" (dict "name" .Params.icon "class" "icon card-icon") }}
+          <span>{{ .Title }}</span>
+        </span>
+        {{ with .RawSummary }}<span class="card-summary">{{ . }}</span>{{ end }}
+      </a>
+    </li>
+  {{ end }}
+</ul>

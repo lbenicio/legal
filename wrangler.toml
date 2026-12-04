@@ -5,6 +5,6 @@ preview_urls = false
 routes = [{ pattern = "legal.lbenicio.dev", custom_domain = true }]
 
 [assets]
-directory = "./out"
+directory = "./public"
 not_found_handling = "404-page"
 html_handling = "drop-trailing-slash"

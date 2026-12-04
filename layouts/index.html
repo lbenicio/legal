@@ -1,0 +1,10 @@
+{{ define "main" }}
+  <section class="panel landing-panel" aria-labelledby="page-title">
+    <header class="page-heading">
+      <p class="eyebrow">Leonardo Benicio</p>
+      <h1 id="page-title">{{ .Title }}</h1>
+      {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+    </header>
+    {{ partial "document-grid.html" . }}
+  </section>
+{{ end }}

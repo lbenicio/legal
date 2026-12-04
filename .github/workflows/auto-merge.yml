@@ -19,10 +19,15 @@ on:
       - completed
   status:
 
-permissions: write-all
+permissions:
+  checks: read
+  contents: write
+  pull-requests: write
+  statuses: read
 
 jobs:
   automerge:
+    if: github.actor == 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
       - id: automerge

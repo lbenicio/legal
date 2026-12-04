@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Locale }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · Leonardo Benicio{{ end }}</title>
+    {{ $description := .Description | default .RawSummary | default .Site.Params.description }}
+    <meta name="description" content="{{ $description }}">
+    {{ $canonical := .Permalink }}
+    {{ if ne .RelPermalink "/" }}{{ $canonical = strings.TrimSuffix "/" $canonical }}{{ end }}
+    <link rel="canonical" href="{{ $canonical }}">
+    {{ with .OutputFormats.Get "markdown" }}
+      <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}">
+    {{ end }}
+    {{ range .AllTranslations }}
+      {{ $translationURL := .Permalink }}
+      {{ if ne .RelPermalink "/" }}{{ $translationURL = strings.TrimSuffix "/" $translationURL }}{{ end }}
+      <link rel="alternate" hreflang="{{ .Site.Language.Locale }}" href="{{ $translationURL }}">
+    {{ end }}
+    {{ $style := resources.Get "css/legal.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}" crossorigin="anonymous">
+    {{ partial "analytics.html" . }}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {{ partial "site-header.html" . }}
+    <main id="main" class="site-main container">
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "site-footer.html" . }}
+  </body>
+</html>

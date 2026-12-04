@@ -1,0 +1,37 @@
+{{ define "main" }}
+  {{ $pages := where site.RegularPages "Section" "docs" }}
+  <div class="document-layout">
+    <aside class="document-sidebar" aria-labelledby="document-nav-title">
+      <a class="back-link" href="{{ .Site.Home.RelPermalink }}">← {{ .Site.Home.Title }}</a>
+      <h2 id="document-nav-title">{{ i18n "documents" }}</h2>
+      <nav aria-label="{{ i18n "documents" }}">
+        <ul class="document-nav">
+          {{ range sort $pages "LinkTitle" }}
+            {{ $href := strings.TrimSuffix "/" .RelPermalink }}
+            <li>
+              <a href="{{ $href }}"{{ if eq .RelPermalink $.RelPermalink }} aria-current="page"{{ end }}>
+                {{ partial "document-icon.html" (dict "name" .Params.icon "class" "icon nav-icon") }}
+                <span>{{ .Title }}</span>
+              </a>
+            </li>
+          {{ end }}
+        </ul>
+      </nav>
+    </aside>
+    <article class="panel document-panel">
+      <header class="document-heading">
+        <div class="document-title">
+          {{ partial "document-icon.html" (dict "name" .Params.icon "class" "icon title-icon") }}
+          <h1>{{ .Title }}</h1>
+        </div>
+        {{ with .RawSummary }}<p class="document-summary">{{ . }}</p>{{ end }}
+        {{ $slug := strings.TrimSuffix ".md" (path.Base .File.Path) }}
+        {{ $locale := .Site.Language.Name }}
+        {{ if eq $locale "pt-br" }}{{ $locale = "pt-BR" }}{{ end }}
+        {{ $sourceURL := printf "/content/%s/%s.md" $locale $slug }}
+        <a class="source-link" href="{{ $sourceURL | relURL }}">{{ i18n "viewMarkdown" }}</a>
+      </header>
+      <div class="prose">{{ .Content }}</div>
+    </article>
+  </div>
+{{ end }}

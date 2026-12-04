@@ -1,0 +1,60 @@
+baseURL = "https://legal.lbenicio.dev/"
+title = "Leonardo Benicio Legal Documents"
+theme = "github.com/lbenicio/theme"
+locale = "en-US"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+publishDir = "public"
+disableKinds = ["taxonomy", "term"]
+
+[pagination]
+pagerSize = 20
+
+[outputs]
+home = ["HTML", "markdown"]
+page = ["HTML", "markdown"]
+section = ["HTML", "markdown"]
+"404" = ["HTML"]
+
+[outputFormats.markdown]
+mediaType = "text/markdown"
+isPlainText = true
+permalinkable = true
+
+[markup.goldmark.renderer]
+unsafe = false
+
+[sitemap]
+changefreq = "monthly"
+priority = 0.5
+filename = "sitemap.xml"
+
+[params]
+author = "Leonardo Benicio"
+description = "Legal documents for applications and services by Leonardo Benicio."
+googleAdsTagId = "AW-18594527327"
+
+[languages.en]
+contentDir = "content/en"
+locale = "en-US"
+label = "English"
+weight = 1
+
+[languages.es]
+contentDir = "content/es"
+locale = "es"
+label = "Español"
+weight = 2
+
+[languages.pt-br]
+contentDir = "content/pt-BR"
+locale = "pt-BR"
+label = "Português (Brasil)"
+weight = 3
+
+[services.googleAnalytics]
+id = "G-8SW89VY8EN"
+
+[privacy.googleAnalytics]
+respectDoNotTrack = true

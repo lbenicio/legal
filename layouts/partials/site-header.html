@@ -1,0 +1,13 @@
+{{ $translations := .AllTranslations }}
+{{ if .IsHome }}{{ $translations = .Site.Home.AllTranslations }}{{ end }}
+<header class="site-header">
+  <div class="container header-content">
+    <a class="brand" href="{{ .Site.Home.RelPermalink }}">Leonardo Benicio</a>
+    <nav class="language-nav" aria-label="{{ i18n "language" }}">
+      {{ range sort $translations "Language.Locale" }}
+        {{ $href := strings.TrimSuffix "/" .RelPermalink }}
+        <a href="{{ $href | default "/" }}" lang="{{ .Site.Language.Locale }}"{{ if eq .Site.Language.Name $.Site.Language.Name }} aria-current="page"{{ end }}>{{ .Site.Language.Label }}</a>
+      {{ end }}
+    </nav>
+  </div>
+</header>

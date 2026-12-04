@@ -1,0 +1,23 @@
+[documents]
+other = "Documentos"
+
+[viewMarkdown]
+other = "Ver Markdown original"
+
+[language]
+other = "Idioma"
+
+[privacy]
+other = "Política de privacidade"
+
+[terms]
+other = "Termos de serviço"
+
+[notFoundTitle]
+other = "404 — Página não encontrada"
+
+[notFoundMessage]
+other = "Desculpe, a página que você procura não existe."
+
+[home]
+other = "Ir para a página inicial"

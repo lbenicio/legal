@@ -1,57 +1,31 @@
-# Architecture Overview
+# Architecture
 
-This document provides a high-level overview of the architecture for the Legal Documents application.
+The legal site is a static Hugo application. Hugo builds every localized page ahead of time; the Cloudflare Worker serves the resulting HTML, CSS, and Markdown files as static assets.
 
-## Core Technology Stack
+## Build flow
 
-- **Framework**: Next.js (App Router)
-- **Language**: TypeScript
-- **UI Components**: shadcn/ui
-- **Styling**: Tailwind CSS
-- **Icons**: Lucide React
-- **Content**: Markdown with gray-matter for frontmatter parsing
+1. `hugo.toml` configures the shared theme module, language content directories, output formats, and production analytics.
+2. Markdown documents in `content/{language}/docs/` provide each page’s body and front matter.
+3. Hugo renders the pages and produces an HTML page, a Markdown alternate, sitemap, and 404 page.
+4. `scripts/sync-markdown-sources.sh` stages the original Markdown files under `static/content/{language}/`. This preserves the existing source-download paths without maintaining duplicate content.
+5. Cloudflare Workers Builds runs `scripts/cloudflare-build.sh`; Wrangler deploys the generated `public/` directory.
 
-## Key Architectural Decisions
+The rendered application does not include Next.js, React, hydration, client-side document fetching, or a custom JavaScript bundle. Google Analytics is loaded only in production and honors Do Not Track.
 
-### 1. Static Site Generation (SSG) with Client-Side Rendering (CSR)
+## Localization and URLs
 
-The application is configured for static export (`output: 'export'` in `next.config.ts`). This produces a set of static HTML, CSS, and JavaScript files in the `out/` directory, suitable for any static hosting provider (e.g., GitHub Pages, Vercel, Netlify).
+English is the default language and keeps the existing `/docs/{slug}` routes. Spanish pages use `/es/docs/{slug}` and Brazilian Portuguese pages use `/pt-br/docs/{slug}`. Matching filenames across language directories let Hugo connect translations and provide language-switch links to the equivalent page.
 
-To support multilingual content without language prefixes in the URL (e.g., `/en/`, `/es/`), the application operates as a Single-Page Application (SPA) after the initial load.
+Markdown downloads retain the existing path pattern `/content/{language}/{slug}.md`; the build stages those files from the canonical `content/` sources.
 
-- **Initial Load**: The browser loads a static HTML shell.
-- **Client-Side Logic**: All pages are designated as Client Components (`'use client';`).
-- **Dynamic Content Fetching**: Upon loading, React components use `useEffect` hooks to:
-    1.  Read the current language preference from a browser cookie (`NEXT_LOCALE`).
-    2.  Fetch the appropriate dictionary file (e.g., `/dictionaries/en.json`).
-    3.  Fetch the markdown content files for the selected language (e.g., `/content/en/terms-of-service.md`).
-- **Rendering**: The components then render the page dynamically using the fetched content.
+## Styling and browser behavior
 
-This "static SPA" or "shell" model provides the benefits of static hosting (fast, cheap, scalable) while enabling a dynamic, cookie-based user experience for language selection.
+The site uses a small local CSS file and system fonts. Light and dark colors follow `prefers-color-scheme`, with no client-side theme switcher or external font request. The document navigation and language links are normal HTML links, so browser history, reloads, and sharing work without application JavaScript.
 
-### 2. Content Management
+## Security and privacy
 
-All legal document content is managed as Markdown files located in `src/content/`.
-
-- **Directory Structure**: Content is organized by locale:
-  ```
-  src/content/
-  ├── en/
-  │   ├── eula.md
-  │   └── privacy-policy.md
-  └── es/
-      ├── eula.md
-      └── privacy-policy.md
-  ```
-- **Frontmatter**: Each Markdown file uses YAML frontmatter to store metadata:
-  - `title`: The document's title.
-  - `icon`: The name of a `lucide-react` icon to associate with the document.
-  - `summary`: A short description for display on the homepage.
-- **Dynamic Loading**: Client-side logic fetches and parses these files to populate the document list on the homepage and render the full content on document pages.
-
-### 3. User Interface Text (i18n)
-
-Static UI text (e.g., button labels, page titles, error messages) is managed separately from the document content.
-
-- **Dictionary Files**: JSON files in `src/dictionaries/` store key-value pairs for each supported language.
-- **Client-Side Loading**: The `getDictionary` function fetches the appropriate JSON dictionary based on the locale cookie. Components use this dictionary to render UI text in the correct language.
+- No server-side application runtime or database is required.
+- Markdown rendering keeps Goldmark’s unsafe raw HTML option disabled.
+- The Hugo build is pinned to the version configured for Cloudflare Workers Builds.
+- Production analytics is disabled for visitors whose browser sends Do Not Track.
+- The Cloudflare Worker exposes only the configured custom domain; Workers.dev and preview URLs are disabled.

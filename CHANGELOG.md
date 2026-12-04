@@ -14,6 +14,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Document the Google Ads measurement tag used by the Hugo sites in all privacy policy translations.
+- Replaced the Next.js client-rendered site with multilingual static Hugo pages while retaining the existing English document and Markdown download routes.
+- Replaced the React theme controls with CSS system color preference and a small local stylesheet.
+- Moved production builds to Cloudflare Workers Builds and removed the Node.js application toolchain.
+
+### Removed
+
+- Removed the obsolete Docker/Nginx and GHCR deployment path and the Node.js test workflow; Cloudflare Workers Builds is the production build and deployment path.
 
 ## [1.2.4] - 2026-11-11
 
