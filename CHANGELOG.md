@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Expose lightweight `/health`, `/health/ping`, and `/health/version` endpoints.
+- Keep the version endpoint synchronized when preparing semantic releases.
 - Expose each legal document's Markdown source as an alternate format and localized link.
 
 ### Changed
