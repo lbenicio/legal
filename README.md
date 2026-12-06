@@ -1,6 +1,6 @@
 # Legal Documents
 
-**Current version:** `1.2.4`
+**Current version:** `1.3.0`
 
 This repository contains Leonardo Benicio’s legal documents for applications and services. Hugo renders the Markdown sources into a multilingual static website, served by a Cloudflare Worker at [legal.lbenicio.dev](https://legal.lbenicio.dev/).
 

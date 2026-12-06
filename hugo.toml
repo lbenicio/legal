@@ -1,6 +1,6 @@
 baseURL = "https://legal.lbenicio.dev/"
 title = "Leonardo Benicio Legal Documents"
-version = "1.2.4"
+version = "1.3.0"
 theme = "github.com/lbenicio/theme"
 locale = "en-US"
 defaultContentLanguage = "en"
